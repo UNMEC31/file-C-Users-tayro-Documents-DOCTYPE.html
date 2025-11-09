@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le Site Qui Sert À Rien</title>
+  <style>
+    :root {
+      --bg: #0f1020;
+      --fg: #e6e6f0;
+      --accent: #ff3e7f;
+      --accent2: #00e0ff;
+    }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: radial-gradient(1200px 700px at 20% 10%, #181a2e, var(--bg)),
+                  radial-gradient(900px 500px at 80% 90%, #111428, var(--bg));
+      color: var(--fg);
+      font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+    .card {
+      width: min(680px, 92vw);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+      overflow: hidden;
+    }
+    header {
+      padding: 1.5rem 1.5rem 0.5rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      letter-spacing: 0.5px;
+    }
+    .tagline {
+      opacity: 0.8;
+      margin-top: 0.35rem;
+    }
+    .content {
+      padding: 1rem 1.5rem 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    .block {
+      position: relative;
+      background: rgba(0,0,0,0.22);
+      border: 1px dashed rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 1rem;
+      min-height: 120px;
+    }
+    .label {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: #1b1e34;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #a9b0ff;
+    }
+    button.useless {
+      all: unset;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      transition: transform 0.08s ease, filter 0.2s ease;
+      user-select: none;
+    }
+    button.useless:active {
+      transform: scale(0.98);
+      filter: brightness(0.9);
+    }
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      animation: fake-load 2.4s infinite ease-in-out;
+    }
+    @keyframes fake-load {
+      0% { width: 0%; }
+      50% { width: 85%; }
+      100% { width: 0%; }
+    }
+    .counter {
+      font-variant-numeric: tabular-nums;
+      font-size: 2rem;
+    }
+    .tiny {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    .blink {
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.1; }
+    }
+    footer {
+      padding: 1rem 1.5rem 1.4rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .pill {
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    a {
+      color: #9ad8ff;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <h1>Le Site Qui Sert À Rien</h1>
+        <p class="tagline">Il ne résout rien, n’explique rien, n’optimise rien — mais il le fait avec style.</p>
+      </header>
+
+      <div class="content">
+        <div class="row">
+          <div class="block">
+            <span class="label">Bouton inutile</span>
+            <p class="tiny">Clique autant que tu veux. Il n’a pas de but. C’est sa vérité.</p>
+            <button class="useless" id="btn">Cliquez pour ne rien faire</button>
+            <div class="progress"><div class="bar"></div></div>
+            <p id="status" class="tiny">Statut: en train de ne pas faire.</p>
+          </div>
+
+          <div class="block">
+            <span class="label">Compteur vide</span>
+            <p class="tiny">Un compteur qui n’additionne rien à ta vie.</p>
+            <div class="counter" id="counter">0</div>
+            <p class="tiny" id="counter-note">Chaque clic n’a aucune conséquence.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="block">
+            <span class="label">Citation profonde (ou pas)</span>
+            <blockquote class="tiny">“Le sens du non-sens, c’est d’oser n’avoir aucun sens.” — Quelqu’un, peut-être</blockquote>
+            <p class="tiny">Si tu as souri, le site a quand même un peu servi. Oups.</p>
+          </div>
+
+          <div class="block">
+            <span class="label">Lumière inutile</span>
+            <p class="tiny">Une diode virtuelle clignote… parce que pourquoi pas.</p>
+            <div class="blink" style="width: 16px; height: 16px; background: var(--accent); border-radius: 4px;"></div>
+            <p class="tiny">Si elle s’arrête, c’est encore du non-sens.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span class="pill">Version 0.0.0 — changelog: rien</span>
+        <span class="pill">Fabriqué avec 0 utilité</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('btn');
+    const status = document.getElementById('status');
+    const counter = document.getElementById('counter');
+    const counterNote = document.getElementById('counter-note');
+
+    let clicks = 0;
+    btn.addEventListener('click', () => {
+      // Faire rien, mais le faire bien
+      clicks++;
+      // Mettre à jour des choses qui n’aident personne
+      counter.textContent = clicks;
+      const phrases = [
+        "Statut: ne rien faire intensifie.",
+        "Statut: rien accompli avec brio.",
+        "Statut: rien, mais de qualité.",
+        "Statut: toujours en train de ne pas faire."
+      ];
+      status.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+      counterNote.textContent = ["Chaque clic n’a aucune conséquence.", "Toujours aucune conséquence.", "Conséquence: 0.", "Impact?: lol"].sort(() => Math.random() - 0.5)[0];
+    });
+
+    // Ajout d’un bruit cosmique inutile
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = 0.0001; // si bas que c’est presque métaphysique
+    gain.gain.value = 0;
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+
+    document.addEventListener('visibilitychange', () => {
+      // Quand tu reviens, on te récompense avec… rien.
+      if (!document.hidden) {
+        status.textContent = "Statut: de retour pour ne rien faire.";
+      }
+    });
+  </script>
+</body>
+</html>
